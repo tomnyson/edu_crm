@@ -1,0 +1,64 @@
+# Server
+server:
+  servlet:
+    context-path: /brk-mgmt/service/
+  port: 8080
+  ssl:
+    enabled: false
+
+management:
+  tracing:
+    baggage:
+      remote-fields: ${rest-template.header.transfer-id-param}
+      correlation:
+        fields: ${rest-template.header.transfer-id-param}
+
+# Spring
+spring:
+  datasource:
+    # url: jdbc:postgresql://localhost:5432/brkdev?currentSchema=brk_mgmt_core
+    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=brk_mgmt_core
+    driverClassName: org.postgresql.Driver
+    username: postgres
+    password: postgres
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+springdoc:
+  api-docs:
+    path: /rest-docs
+  swagger-ui:
+    tryItOutEnabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    filter: true
+  show-actuator: true
+
+
+# Security
+security:
+  jwt:
+    enabled: true
+    token:
+      secret-key: S3cr3t!
+      expire-length: 3600 # 1h
+  max-retries: 3
+  ignore-paths: >
+    /v1/auth/{*path},
+    /ping,
+    /swagger-ui/{*path},
+    ${springdoc.api-docs.path}*,    
+    ${springdoc.api-docs.path}/{*path}
+
+# Rest template
+rest-template:
+  header:
+    transfer-id-param: "transferId"

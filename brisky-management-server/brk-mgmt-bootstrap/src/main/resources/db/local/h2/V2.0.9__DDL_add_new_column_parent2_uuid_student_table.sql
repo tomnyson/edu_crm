@@ -1,0 +1,2 @@
+ALTER TABLE BRK_STUDENT
+    ADD COLUMN parent2_uuid         UUID;

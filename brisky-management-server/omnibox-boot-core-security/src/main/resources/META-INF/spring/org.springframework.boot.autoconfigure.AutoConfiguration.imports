@@ -1,0 +1,6 @@
+omnibox.springframework.security.WebSecurityConfig
+omnibox.springframework.security.propagation.RestSecurityInterceptor
+omnibox.springframework.security.jwt.JwtSecurityConfiguration
+omnibox.springframework.security.jwt.JwtInitializer
+omnibox.springframework.security.jwt.strategy.AuthWithEmailStrategy
+omnibox.springframework.security.jwt.strategy.AuthWithMobileStrategy

@@ -1,0 +1,5 @@
+ALTER TABLE BRK_CLASS_SCHEDULE_HISTORY
+    ADD student_schedule_uuid UUID;
+
+ALTER TABLE BRK_CLASS_SCHEDULE_HISTORY
+    ADD CONSTRAINT class_history_student_schedule_fk FOREIGN KEY (student_schedule_uuid) REFERENCES BRK_STUDENT_SCHEDULE (uuid);

@@ -1,0 +1,11 @@
+ALTER TABLE BRK_STUDENT
+    ADD COLUMN start_date    DATE,
+    ADD COLUMN contract_link VARCHAR(512);
+
+ALTER TABLE BRK_TEACHER
+    ADD COLUMN start_date    DATE,
+    ADD COLUMN contract_link VARCHAR(512);
+
+ALTER TABLE BRK_USER
+    ADD COLUMN start_date    DATE,
+    ADD COLUMN contract_link VARCHAR(512);

@@ -1,0 +1,79 @@
+[versions]
+spring = "3.1.1"
+jaxb = "4.0.3"
+
+[libraries]
+spring-core = { module = "org.springframework:spring-core" }
+spring-boot-autoconfigure-processor = { module = "org.springframework.boot:spring-boot-autoconfigure-processor" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-webservices = { module = "org.springframework.boot:spring-boot-starter-web-services" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-devtools = { module = "org.springframework.boot:spring-boot-devtools" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring-tx = { module = "org.springframework:spring-tx" }
+spring-context = { module = "org.springframework:spring-context" }
+spring-security-test = { module = "org.springframework.security:spring-security-test" }
+springdoc-openapi-starter-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version = "2.2.0" }
+spring-cloud-starter-contract-stub-runner = { module = "org.springframework.cloud:spring-cloud-starter-contract-stub-runner", version = "4.0.0" }
+spring-cloud-contract-wiremock = { module = "org.springframework.cloud:spring-cloud-contract-wiremock", version = "4.0.0" }
+spring-ws-core = { module = "org.springframework.ws:spring-ws-core" }
+spring-ws-support = { module = "org.springframework.ws:spring-ws-support" }
+spring-ws-security = { module = "org.springframework.ws:spring-ws-security" }
+hibernate-jpamodelgen = { module = "org.hibernate:hibernate-jpamodelgen", version = "6.1.7.Final" }
+io-hypersistence = { module = "io.hypersistence:hypersistence-utils-hibernate-62", version = "3.7.5" }
+org-postgresql = { module = "org.postgresql:postgresql", version = "42.6.0" }
+h2-db = { module = "com.h2database:h2", version = "2.2.224" }
+flyway = { module = "org.flywaydb:flyway-core", version = "7.7.0" }
+lombok = { module = "org.projectlombok:lombok", version = "1.18.26" }
+mapstruct = { module = "org.mapstruct:mapstruct", version = "1.5.5.Final" }
+mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version = "1.5.5.Final" }
+lombok-mapstruct-binding = { module = "org.projectlombok:lombok-mapstruct-binding", version = "0.2.0" }
+http-client5 = { module = "org.apache.httpcomponents.client5:httpclient5", version = "5.2.1" }
+micrometer-tracing-bridge = { module = "io.micrometer:micrometer-tracing-bridge-otel", version = "1.1.1" }
+jjwt-api = { module = "io.jsonwebtoken:jjwt-api", version = "0.11.2" }
+jjwt-impl = { module = "io.jsonwebtoken:jjwt-impl", version = "0.11.2" }
+jjwt-jackson = { module = "io.jsonwebtoken:jjwt-jackson", version = "0.11.2" }
+jaxb-xjc = { module = " org.glassfish.jaxb:jaxb-xjc", version.ref = "jaxb" }
+jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxb" }
+jakarta-validation = { module = "jakarta.validation:jakarta.validation-api" }
+jakarta-xml-bind-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api" }
+jackson-databind-nullable = { module = "org.openapitools:jackson-databind-nullable", version = "0.2.6" }
+jakarta-servlet-api = { module = "jakarta.servlet:jakarta.servlet-api" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter-engine" }
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
+junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params" }
+assertj = { module = "org.assertj:assertj-core", version = "3.24.2" }
+mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter" }
+apache-commons-collections4 = { module = "org.apache.commons:commons-collections4", version = "4.3" }
+apache-commons-lang3 = { module = "org.apache.commons:commons-lang3" }
+apache-commons-csv = { module = "org.apache.commons:commons-csv", version = "1.10.0" }
+apache-commons-validator = { module = "commons-validator:commons-validator", version = "1.7" }
+nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version = "9.31" }
+bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version = "1.73" }
+google-findbugs-jsr305 = { module = "com.google.code.findbugs:jsr305", version = "3.0.2" }
+resilience4j-spring-boot3 = { module = "io.github.resilience4j:resilience4j-spring-boot3", version = "2.1.0" }
+org-apache-poi-ooxml = { module = "org.apache.poi:poi-ooxml", version = "5.2.3" }
+org-apache-poi-scratchpad = { module = "org.apache.poi:poi-scratchpad", version = "5.2.3" }
+
+[bundles]
+lombokWithMapstruct = ["lombok", "mapstruct", "lombok-mapstruct-binding"]
+lombokWithMapstruct-annotationprocessor = ["lombok", "mapstruct-processor"]
+springConfiguration-annotationprocessor = ["spring-boot-autoconfigure-processor", "spring-boot-configuration-processor"]
+jpamodelgen-annotationprocessor = ["hibernate-jpamodelgen"]
+jaxb-generation = ["jaxb-xjc", "jaxb-runtime"]
+soap-client-runtime = ["spring-boot-starter-webservices", "spring-ws-core", "jaxb-runtime"]
+openapitools = ["jakarta-validation", "jackson-databind-nullable"]
+unitTestTools = ["junit-jupiter", "junit-jupiter-api", "junit-jupiter-params", "assertj", "mockito-junit-jupiter"]
+jjwt-runtime = ["jjwt-impl", "jjwt-jackson"]
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
+openapi-generator = { id = "org.openapi.generator", version = "6.6.0" }
+jib = { id = "com.google.cloud.tools.jib", version = "3.3.2" }
+wsdl2java = { id = "com.github.bjornvester.wsdl2java", version = "2.0.2" }
+sonarqube = { id = "org.sonarqube", version = "4.2.1.3168" }

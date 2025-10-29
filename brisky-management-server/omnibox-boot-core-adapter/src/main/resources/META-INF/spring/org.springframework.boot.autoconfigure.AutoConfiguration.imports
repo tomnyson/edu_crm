@@ -1,0 +1,3 @@
+omnibox.springframework.restadapter.propagation.GenericRequestHeaderInterceptor
+omnibox.springframework.restadapter.propagation.TracingInterceptor
+omnibox.springframework.restadapter.RestTemplateFactory

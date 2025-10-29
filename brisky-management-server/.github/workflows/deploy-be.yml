@@ -1,0 +1,27 @@
+
+name: Dispatch Event
+
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Get tag
+        id: tag
+        uses: dawidd6/action-get-tag@v1
+        with:
+          strip_v: true
+
+      - name: Dispatch to Repository infra
+        run: |
+          curl -H "Accept: application/vnd.github.everest-preview+json" \
+          -H "Authorization: token ${{ secrets.AUTHEN_TOKEN }}" \
+          --request POST \
+          --data '{"event_type": "code_pushed_brk", "client_payload": { "choice": "brisky-management-server", "app_name": "brisky-app", "name_build": "brk-mgmt", "env_name": "Brisky-app-env", "app_version": "brisky-management-server-${{steps.tag.outputs.tag}}"}}' \
+          https://api.github.com/repos/OmniboxVN/infrastructure/dispatches

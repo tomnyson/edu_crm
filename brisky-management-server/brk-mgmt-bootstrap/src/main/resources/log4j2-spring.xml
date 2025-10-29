@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Properties>
+        <Property name="TRANSFER_ID_PARAM">${spring:rest-template.header.transfer-id-param}</Property>
+    </Properties>
+    <Appenders>
+        <Console name="LogToConsole" target="SYSTEM_OUT">
+            <PatternLayout
+                    pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %clr{%-5level} [%16.16t] %clr{[%X{${TRANSFER_ID_PARAM}}:%X{traceId}-%X{spanId}]}{yellow} [%50.50c] %m%n">
+                <replace regex="\[:" replacement="["/>
+            </PatternLayout>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="LogToConsole"/>
+        </Root>
+
+        <Logger name="org.springframework.security" level="INFO"/>
+        <Logger name="org.springframework.web.client.RestTemplate" level="INFO"/>
+        <Logger name="org.springframework.ws.client.MessageTracing.sent" level="INFO"/>
+        <Logger name="org.springframework.ws.client.MessageTracing.received" level="INFO"/>
+        <Logger name="org.springframework.cloud" level="INFO"/>
+        <Logger name="org.springframework.integration" level="INFO"/>
+        <Logger name="org.ehcache" level="INFO"/>
+        <Logger name="omnibox.springframework.restinterface.RestExceptionHandler" level="INFO"/>
+    </Loggers>
+</Configuration>

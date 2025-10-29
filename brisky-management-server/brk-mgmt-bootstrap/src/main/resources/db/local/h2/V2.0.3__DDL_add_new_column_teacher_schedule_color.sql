@@ -1,0 +1,5 @@
+ALTER TABLE BRK_TEACHER
+    ADD COLUMN teacher_schedule_color VARCHAR(7);
+
+ALTER TABLE BRK_CLASS
+    ADD COLUMN class_age_level VARCHAR(255);

@@ -1,0 +1,12 @@
+package brk.mgmt.common.intf.enums.classes;
+
+public enum ClassAuditTypeEnum {
+    TEACHER_UPDATE,
+    FOREIGN_TEACHER_UPDATE,
+    TEACHING_ASSISTANT_UPDATE,
+    REVIEWER_UPDATE,
+    CURRICULUM_ADD,
+    CLASS_PROCESS_ADD,
+    CLASS_SCHEDULE_ADD,
+    CLASS_SCHEDULE_REMOVE
+}
