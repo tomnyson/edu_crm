@@ -1,0 +1,19 @@
+FROM  eclipse-temurin:17-jdk-alpine
+
+WORKDIR /app
+
+COPY brisky-management-server/gradlew ./
+COPY brisky-management-server/gradle ./gradle
+COPY brisky-management-server/settings.gradle.kts .
+COPY brisky-management-server/build.gradle.kts .
+
+RUN chmod +x ./gradlew
+
+COPY brisky-management-server/ ./
+
+RUN chmod +x ./gradlew
+RUN ./gradlew clean bootJar
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "./brk-mgmt-bootstrap/build/libs/brk-mgmt-bootstrap.jar"]

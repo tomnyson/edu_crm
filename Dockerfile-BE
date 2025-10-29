@@ -1,0 +1,51 @@
+FROM  eclipse-temurin:17-jdk-alpine
+
+WORKDIR /app
+
+COPY brisky-management-server/gradlew ./
+COPY brisky-management-server/gradle ./gradle
+COPY brisky-management-server/settings.gradle.kts .
+COPY brisky-management-server/build.gradle.kts .
+
+RUN chmod +x ./gradlew
+
+COPY brisky-management-server/ ./
+
+RUN chmod +x ./gradlew
+RUN ./gradlew clean bootJar
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "./brk-mgmt-bootstrap/build/libs/brk-mgmt-bootstrap.jar"]
+
+# syntax=docker/dockerfile:1.7
+
+# --- Build stage (multi-arch) ---
+FROM --platform=$BUILDPLATFORM eclipse-temurin:17-jdk-jammy AS build
+WORKDIR /app
+
+# Bring in Gradle wrapper & configs first to leverage layer caching
+COPY brisky-management-server/gradlew ./
+COPY brisky-management-server/gradle ./gradle
+COPY brisky-management-server/settings.gradle.kts .
+COPY brisky-management-server/build.gradle.kts .
+
+RUN chmod +x ./gradlew
+
+# Copy the rest of the source
+COPY brisky-management-server/ ./
+
+# Build the Spring Boot fat jar
+RUN ./gradlew --no-daemon clean bootJar
+
+# --- Runtime stage (slimmer, multi-arch) ---
+FROM eclipse-temurin:17-jre-jammy AS runtime
+WORKDIR /app
+
+# Copy the built jar from the build stage
+# Adjust the source path below if your module/artifact name changes
+COPY --from=build /app/brk-mgmt-bootstrap/build/libs/brk-mgmt-bootstrap.jar /app/app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
